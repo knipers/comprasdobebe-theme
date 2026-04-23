@@ -1,0 +1,204 @@
+{
+  "version": 2,
+  "settings": {
+    "layout": {
+      "contentSize": "1120px",
+      "wideSize": "1240px"
+    },
+    "color": {
+      "custom": false,
+      "customGradient": false,
+      "palette": [
+        {
+          "slug": "bg",
+          "name": "Background",
+          "color": "#F6F4F5"
+        },
+        {
+          "slug": "surface",
+          "name": "Surface",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "text",
+          "name": "Text",
+          "color": "#232A2E"
+        },
+        {
+          "slug": "muted",
+          "name": "Muted",
+          "color": "#667076"
+        },
+        {
+          "slug": "teal",
+          "name": "Teal",
+          "color": "#70A0A0"
+        },
+        {
+          "slug": "teal-600",
+          "name": "Teal 600",
+          "color": "#5C8D8D"
+        },
+        {
+          "slug": "sand",
+          "name": "Sand",
+          "color": "#D7C1AE"
+        },
+        {
+          "slug": "mist",
+          "name": "Mist",
+          "color": "#E9EEF0"
+        }
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "fontFamilies": [
+        {
+          "fontFamily": "-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Inter,Helvetica,Arial,sans-serif",
+          "name": "System",
+          "slug": "system"
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "xs",
+          "size": "12px",
+          "name": "XS"
+        },
+        {
+          "slug": "sm",
+          "size": "14px",
+          "name": "S"
+        },
+        {
+          "slug": "md",
+          "size": "16px",
+          "name": "M"
+        },
+        {
+          "slug": "lg",
+          "size": "18px",
+          "name": "L"
+        },
+        {
+          "slug": "xl",
+          "size": "24px",
+          "name": "XL"
+        },
+        {
+          "slug": "2xl",
+          "size": "34px",
+          "name": "2XL"
+        },
+        {
+          "slug": "3xl",
+          "size": "44px",
+          "name": "3XL"
+        }
+      ]
+    },
+    "spacing": {
+      "customSpacingSize": true,
+      "spacingSizes": [
+        {
+          "slug": "2",
+          "size": "8px",
+          "name": "2"
+        },
+        {
+          "slug": "3",
+          "size": "12px",
+          "name": "3"
+        },
+        {
+          "slug": "4",
+          "size": "16px",
+          "name": "4"
+        },
+        {
+          "slug": "6",
+          "size": "24px",
+          "name": "6"
+        },
+        {
+          "slug": "8",
+          "size": "32px",
+          "name": "8"
+        },
+        {
+          "slug": "10",
+          "size": "40px",
+          "name": "10"
+        },
+        {
+          "slug": "12",
+          "size": "56px",
+          "name": "12"
+        }
+      ]
+    },
+    "border": {
+      "radius": true
+    },
+    "shadow": {
+      "presets": [
+        {
+          "slug": "soft",
+          "name": "Soft",
+          "shadow": "0 8px 24px rgba(17, 24, 39, 0.08)"
+        },
+        {
+          "slug": "card",
+          "name": "Card",
+          "shadow": "0 10px 30px rgba(17, 24, 39, 0.10)"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--bg)",
+      "text": "var(--wp--preset--color--text)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--system)",
+      "lineHeight": "1.55"
+    },
+    "elements": {
+      "link": {
+        "color": {
+          "text": "var(--wp--preset--color--text)"
+        },
+        ":hover": {
+          "color": {
+            "text": "var(--wp--preset--color--teal-600)"
+          }
+        }
+      }
+    },
+    "blocks": {
+      "core/button": {
+        "border": {
+          "radius": "999px"
+        },
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--md)"
+        },
+        "spacing": {
+          "padding": {
+            "top": "12px",
+            "right": "20px",
+            "bottom": "12px",
+            "left": "20px"
+          }
+        }
+      },
+      "core/heading": {
+        "typography": {
+          "lineHeight": "1.15"
+        }
+      }
+    }
+  }
+}

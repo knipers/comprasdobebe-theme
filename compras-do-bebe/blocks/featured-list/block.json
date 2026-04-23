@@ -1,0 +1,28 @@
+{
+  "apiVersion": 2,
+  "name": "cdb/featured-list",
+  "title": "CDB Lista Destacada",
+  "category": "widgets",
+  "icon": "editor-ul",
+  "description": "Lista posts por categoria (slug) para os cards da Home.",
+  "textdomain": "compras-do-bebe",
+  "attributes": {
+    "categorySlug": {
+      "type": "string",
+      "default": ""
+    },
+    "count": {
+      "type": "number",
+      "default": 3
+    },
+    "emptyText": {
+      "type": "string",
+      "default": "Sem dados."
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

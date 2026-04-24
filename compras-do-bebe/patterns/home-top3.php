@@ -16,7 +16,7 @@
       <!-- /wp:heading -->
 
       <!-- wp:shortcode -->
-[wpp limit="3" post_type="post" order_by="views" range="all" stats_views=0]
+[cdb_top3 limit="3"]
 <!-- /wp:shortcode -->
     </div>
     <!-- /wp:column -->

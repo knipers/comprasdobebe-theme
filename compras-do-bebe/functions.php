@@ -108,25 +108,30 @@ add_action('after_switch_theme', function () {
 });
 
 /**
- * Simple view counter (used for "Top 3 mais acessados").
- * Increments cdb_views once per visitor per day per post.
+ * View counter — AJAX-based so no Set-Cookie header appears on the HTML response.
+ * LiteSpeed Cache can cache the page normally; sessionStorage prevents same-session re-counting.
  */
-add_action('wp', function () {
-  if ( is_singular(array('post', 'comparativo')) ) {
-    $post_id = get_queried_object_id();
-    if ( ! $post_id ) { return; }
+add_action('wp_footer', function () {
+  if ( ! is_singular(array('post', 'comparativo')) ) { return; }
+  $post_id = get_queried_object_id();
+  if ( ! $post_id ) { return; }
+  $pid      = (int) $post_id;
+  $ajax_url = esc_url(admin_url('admin-ajax.php'));
+  echo '<script>(function(){var k="cdb_v_' . $pid . '";if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");var d=new FormData();d.append("action","cdb_view");d.append("pid",' . $pid . ');fetch("' . $ajax_url . '",{method:"POST",body:d,credentials:"omit"}).catch(function(){});})();</script>' . "\n";
+}, 20);
 
-    $cookie = 'cdb_viewed_' . $post_id;
-    if ( empty($_COOKIE[$cookie]) ) {
-      $views = (int) get_post_meta($post_id, 'cdb_views', true);
-      update_post_meta($post_id, 'cdb_views', $views + 1);
-
-      // 24 hours
-      setcookie($cookie, '1', time() + DAY_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN);
-      $_COOKIE[$cookie] = '1';
-    }
+add_action('wp_ajax_nopriv_cdb_view', 'cdb_handle_view');
+add_action('wp_ajax_cdb_view', 'cdb_handle_view');
+function cdb_handle_view() {
+  $post_id = isset($_POST['pid']) ? (int) $_POST['pid'] : 0;
+  if ( ! $post_id ) { wp_die('', '', array('response' => 400)); }
+  $post = get_post($post_id);
+  if ( ! $post || $post->post_status !== 'publish' || ! in_array($post->post_type, array('post', 'comparativo'), true) ) {
+    wp_die('', '', array('response' => 400));
   }
-});
+  update_post_meta($post_id, 'cdb_views', (int) get_post_meta($post_id, 'cdb_views', true) + 1);
+  wp_die('ok');
+}
 
 /**
  * Make Home sections dynamic by overriding Query Loop block variables.
@@ -401,6 +406,7 @@ function cdb_render_top3( $attributes ) {
     'orderby' => 'meta_value_num',
     'order' => 'DESC',
     'ignore_sticky_posts' => true,
+    'no_found_rows' => true,
   ));
   if ( ! $q->have_posts() ) {
     return '<div class="cdb-empty">'. $empty .'</div>';
@@ -417,26 +423,7 @@ function cdb_render_top3( $attributes ) {
   return $out;
 }
 
-add_action('init', function() {
-  if ( function_exists('register_block_type') ) {
-    register_block_type( __DIR__ . '/blocks/featured-list', array(
-      'render_callback' => 'cdb_render_featured_list',
-    ));
-    register_block_type( __DIR__ . '/blocks/top3', array(
-      'render_callback' => 'cdb_render_top3',
-    ));
-  }
-});
-
-
-/**
- * Register CDB blocks (editor + render) via block.json.
- */
-function cdb_register_blocks() {
-  if ( function_exists('register_block_type') ) {
-    register_block_type( __DIR__ . '/blocks/featured-list' );  }
-}
-add_action('init', 'cdb_register_blocks');
+// Duplicate block registrations removed — cdb/featured-list is registered via block.json above.
 
 /**
  * Register meta to pinterest
@@ -444,3 +431,37 @@ add_action('init', 'cdb_register_blocks');
 add_action('wp_head', function () {
   echo '<meta name="p:domain_verify" content="253abef55635e5afc54d525953b7df02"/>' . "\n";
 }, 1);
+
+/**
+ * Automatically add rel="nofollow sponsored noopener" and target="_blank" to Amazon affiliate links.
+ * Google Search Central requires rel="sponsored" on all affiliate links.
+ */
+add_filter('the_content', function ($content) {
+  return preg_replace_callback(
+    '/<a\s([^>]*href=["\']https?:\/\/(?:www\.)?amazon\.com\.br[^"\']*["\'][^>]*)>/iU',
+    function ($m) {
+      $attrs = $m[1];
+      if ( strpos($attrs, 'rel=') === false ) {
+        $attrs .= ' rel="nofollow sponsored noopener"';
+      }
+      if ( strpos($attrs, 'target=') === false ) {
+        $attrs .= ' target="_blank"';
+      }
+      return '<a ' . $attrs . '>';
+    },
+    $content
+  );
+}, 20);
+
+/**
+ * Add fetchpriority="high" and remove lazy-loading from the post thumbnail on singular pages.
+ * The featured image is typically the LCP element on post pages.
+ */
+add_filter('wp_get_attachment_image_attributes', function ($attr, $attachment, $size) {
+  if ( is_singular() && get_post_thumbnail_id() === (int) $attachment->ID ) {
+    $attr['fetchpriority'] = 'high';
+    $attr['loading']       = false;
+    $attr['decoding']      = 'sync';
+  }
+  return $attr;
+}, 10, 3);

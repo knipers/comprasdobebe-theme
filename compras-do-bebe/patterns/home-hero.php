@@ -41,8 +41,8 @@
     <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:48%">
       <!-- wp:group {"className":"cdb-card","style":{"spacing":{"padding":{"top":"0px","right":"0px","bottom":"0px","left":"0px"}}}} -->
       <div class="wp-block-group cdb-card" style="padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px">
-        <!-- wp:image {"sizeSlug":"large","linkDestination":"none","style":{"border":{"radius":"24px"}}} -->
-        <figure class="wp-block-image size-large" style="border-radius:24px"><img alt="Imagem do herói" src="https://comprasdobebe.com.br/wp-content/uploads/2026/02/ChatGPT-Image-15-de-fev.-de-2026-10_10_51.png" /></figure>
+        <!-- wp:image {"sizeSlug":"large","linkDestination":"none","width":800,"height":534,"style":{"border":{"radius":"24px"}}} -->
+        <figure class="wp-block-image size-large" style="border-radius:24px"><img alt="Produtos de bebê de 0 a 24 meses — guias e Top 3 para apartamento" src="https://comprasdobebe.com.br/wp-content/uploads/2026/02/ChatGPT-Image-15-de-fev.-de-2026-10_10_51.png" width="800" height="534" loading="eager" fetchpriority="high" decoding="sync" /></figure>
         <!-- /wp:image -->
       </div>
       <!-- /wp:group -->
